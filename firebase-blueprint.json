@@ -1,0 +1,44 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A luxury watch product",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Name of the watch" },
+        "brand": { "type": "string", "description": "Brand of the watch" },
+        "price": { "type": "number", "description": "Price in USD" },
+        "description": { "type": "string", "description": "Detailed description" },
+        "imageUrl": { "type": "string", "description": "URL to the product image" },
+        "category": { "type": "string", "description": "Category (e.g., Luxury, Sport, Classic)" },
+        "stock": { "type": "integer", "description": "Available stock" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" }
+      },
+      "required": ["name", "brand", "price", "imageUrl", "category"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "A customer order",
+      "type": "object",
+      "properties": {
+        "customerName": { "type": "string", "description": "Name of the customer" },
+        "customerEmail": { "type": "string", "description": "Email of the customer" },
+        "items": { "type": "array", "description": "List of items in the order" },
+        "totalAmount": { "type": "number", "description": "Total price of the order" },
+        "status": { "type": "string", "enum": ["pending", "processing", "shipped", "delivered"], "description": "Current status of the order" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Order timestamp" }
+      },
+      "required": ["customerName", "customerEmail", "items", "totalAmount", "status"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Collection of available watches"
+    },
+    "/orders/{orderId}": {
+      "schema": "Order",
+      "description": "Collection of customer orders"
+    }
+  }
+}
